@@ -48,4 +48,39 @@ void main() {
     expect(result.notifications.single.title, 'Task reviewed');
     expect(result.notifications.single.isRead, isTrue);
   });
+
+  test('mark one notification as read uses the correct endpoint', () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://mobile.test/api'));
+    addTearDown(dio.close);
+
+    RequestOptions? sent;
+    dio.httpClientAdapter = FakeApiTransport((request) {
+      sent = request;
+      return {};
+    });
+
+    await NotificationRemoteDataSource(ApiClient(dio: dio))
+        .markAsRead('notice-1');
+
+    expect(sent, isNotNull);
+    expect(sent!.method, 'PATCH');
+    expect(sent!.uri.path, '/api/notifications/notice-1/read');
+  });
+
+  test('mark all notifications as read uses the correct endpoint', () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://mobile.test/api'));
+    addTearDown(dio.close);
+
+    RequestOptions? sent;
+    dio.httpClientAdapter = FakeApiTransport((request) {
+      sent = request;
+      return {};
+    });
+
+    await NotificationRemoteDataSource(ApiClient(dio: dio)).markAllAsRead();
+
+    expect(sent, isNotNull);
+    expect(sent!.method, 'PATCH');
+    expect(sent!.uri.path, '/api/notifications/read-all');
+  });
 }

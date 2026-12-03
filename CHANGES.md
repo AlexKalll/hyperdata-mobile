@@ -184,3 +184,14 @@ Section 4(b) of the Apache License, Version 2.0.
 - Replaced stale API examples with the routes and request fields currently used by the app, and updated OneSignal guidance to SDK v5.
 - Corrected Dart formatting commands and links affected by removal of `CHANGELOG.md` and `CONTRIBUTORS.md`.
 - Removed the obsolete changelog and contributor-list documents as requested.
+
+## 2026-12-03: CI and test improvements
+
+### Continuous Integration
+
+- Updated `.github/workflows/ci.yml` to run the complete Flutter test suite using `flutter test` instead of running a single test file.
+- Pinned the Flutter SDK version to `3.41.9` to ensure consistent test environments between local development and CI.
+
+### Test Coverage
+
+- Added tests in `test/notification_api_integration_test.dart` to verify the API endpoints for marking an individual notification as read and marking all notifications as read.
