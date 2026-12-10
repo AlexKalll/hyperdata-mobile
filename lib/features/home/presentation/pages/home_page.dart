@@ -13,6 +13,7 @@ import '../../../../core/utils/screen_size.dart';
 import '../../../../core/widgets/image.dart';
 import '../widgets/task_card_widget.dart';
 import '../widgets/task_filter_tabs.dart';
+import 'model_evaluation_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -182,6 +183,11 @@ class _HomePageState extends State<HomePage> {
                 ),
                 SizedBox(height: getScreenHeight(context)*0.02),
                 WalletWidget(),
+                TextButton.icon(
+                  onPressed: () => Get.to(() => const ModelEvaluationPage()),
+                  icon: const Icon(Icons.rate_review_outlined),
+                  label: const Text('Model evaluations'),
+                ),
                 SizedBox(height: getScreenHeight(context)*0.03),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

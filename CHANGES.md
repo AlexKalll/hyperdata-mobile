@@ -7,6 +7,16 @@ Section 4(b) of the Apache License, Version 2.0.
 - **License:** MIT License
 - **Fork:** [iCog-Labs-Dev/hyperdata-mobile](https://github.com/iCog-Labs-Dev/hyperdata-mobile)
 
+## 2026-12-10: Evaluation metric presentation
+
+- Display each evaluation metric name and definition in one naturally wrapping text block above its rating controls.
+
+## 2026-12-05: Contributor model evaluation
+
+- Add a Model evaluations entry on Home for active assigned contributor evaluations using the existing authenticated API client and task memberships.
+- Show complete anonymous shuffled answer sets, expandable previews, task-selected metric definitions and independent 1–5 radio ratings.
+- Support explicit server-side drafts, score restoration after reopening, stale-form recovery and final read-only submissions, without invoking the contribution-payment workflow.
+
 ## 2026-11-12: Image-to-text contributions
 
 - Added `image-text` task parsing, localized task labels, and a dedicated contributor screen.
